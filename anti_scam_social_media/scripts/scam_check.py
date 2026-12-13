@@ -53,6 +53,8 @@ RULES = [
     (12, "拒絕面交／視像／回撥", r"唔面交|不面交|唔方便視像|不方便視像|唔好打電話|no video call"),
     (12, "投資招徠／帶單／內幕", r"投資群|帶單|內幕消息|老師帶|跟單|ai交易|量化交易"),
     (35, "遺產／慈善巨款轉移", r"inherited funds|inheritance|charitable project|final wishes|遺產|慈善項目.{0,20}(款|資金)|\$\s?[0-9]{1,3}(,[0-9]{3}){2,}"),
+    (24, "付款失敗／更新付款方式", r"payment failed|payment method (needs|has expired|expired)|update (your )?payment|付款失敗|更新付款|付款方式.{0,10}(過期|失效)"),
+    (18, "儲存空間／備份暫停壓力", r"storage (is )?(100%|full)|backups? (have been )?suspended|儲存空間.{0,10}(已滿|不足)|備份.{0,10}暫停"),
     (28, "保證中獎／現金獎賞", r"100%\s*(guaranteed|win)|guaranteed to win|保證中獎|必定中獎|cash rewards?"),
     (12, "陌生人緊急求助", r"very urgent|dear friend|my dear friend|緊急求助|陌生人求助"),
     (10, "親友急借錢", r"急用錢|借住.{0,6}萬|換咗電話|唔方便講電話|urgent.*transfer"),
