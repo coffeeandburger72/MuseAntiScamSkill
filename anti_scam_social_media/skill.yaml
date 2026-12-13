@@ -1,0 +1,5 @@
+name: "anti_scam_social_media"
+title: "社交媒體反詐騙"
+description: "查核可疑訊息、帳戶、連結和收款資料；經用戶授權後掃描已連接渠道的新訊息，達風險門檻先通知。"
+category: "Work and knowledge"
+include_in_prompt: true
