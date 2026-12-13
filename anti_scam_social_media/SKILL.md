@@ -10,7 +10,7 @@
 
 - 將本資料夾放至 `~/workspace/custom-skills/anti_scam_social_media/`，其中須有 `SKILL.md` 及 `skill.yaml`。
 
-- 用 `muse.skill_search` 搜尋 `anti_scam_social_media` 驗證 Muse 搵到本技能。
+- 用 `muse.skill_search` 搜尋 `anti_scam_social_media` 驗證 Muse 已找到本技能。
 
 - 用 `muse.exec` 運行 `python3 ~/workspace/custom-skills/anti_scam_social_media/scripts/self_test.py`。
 
