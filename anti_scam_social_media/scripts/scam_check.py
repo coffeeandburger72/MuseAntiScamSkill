@@ -185,7 +185,7 @@ def main():
     for v in entities['phones']+entities['emails']+entities['handles']+[r['registrable_domain'] for r in url_reports]:
         if v: queries.append(f'"{v}" 詐騙 OR 騙案 OR scam')
     missing=[]
-    if not entities['urls']: missing.append("完整連結域名（唔好撳，複製文字即可）")
+    if not entities['urls']: missing.append("完整連結域名（不要點擊，複製文字即可）")
     if not args.account: missing.append("帳戶名稱、建立時間、粉絲／追蹤／帖文數")
     if not entities['phones'] and not entities['emails']: missing.append("對方電話或電郵")
     missing.append("收款人全名、銀行／FPS 戶口名稱是否與賣家／公司一致")
@@ -194,7 +194,7 @@ def main():
     report={"score":score,"level":level,"entities":entities,"hits":sorted(hits,key=lambda x:-x['points']),
             "url_analysis":url_reports,"online_domain_check":online,"search_queries":sorted(set(queries)),
             "missing_evidence":missing,
-            "immediate_action":["唔好撳連結、掃碼、安裝App、付款或俾驗證碼","自己開官方App／網站或打官方電話核實","香港個案用防騙視伏器查電話、網址、收款帳戶、電郵及平台帳戶","已付款或已俾驗證碼：立即聯絡銀行凍結／止付並報警；諮詢打18222"]}
+            "immediate_action":["不要點擊連結、掃描二維碼、安裝應用程式、付款或提供驗證碼","自行開啟官方應用程式或網站，或致電官方電話核實","香港個案用防騙視伏器查電話、網址、收款帳戶、電郵及平台帳戶","已付款或已提供驗證碼：立即聯絡銀行凍結或止付並報警；諮詢請致電18222"]}
     if args.json:
         print(json.dumps(report,ensure_ascii=False,indent=2)); return
     print(f"風險評級：{level}（{score}/100）")
