@@ -13,6 +13,7 @@
 import argparse, json, re, socket, sys
 from datetime import datetime, timezone
 from urllib.parse import urlparse, unquote
+from pathlib import Path
 
 OFFICIAL = {
     "instagram": ["instagram.com"], "meta": ["meta.com", "facebook.com"],
@@ -25,6 +26,14 @@ OFFICIAL = {
     "apple": ["apple.com"], "google": ["google.com"], "microsoft": ["microsoft.com"],
     "amazon": ["amazon.com"], "netflix": ["netflix.com"],
 }
+# 用戶的 AI 可在 references/brand-registry.json 逐步建立已核實品牌官方域名。
+# 格式：{"brand": ["official-domain.example"]}。不得從可疑訊息自動學習。
+try:
+    import json as _json
+    _registry=Path(__file__).resolve().parents[1]/'references'/'brand-registry.json'
+    if _registry.exists(): OFFICIAL.update(_json.loads(_registry.read_text(encoding='utf-8')))
+except Exception:
+    pass
 BRAND_WORDS = ["instagram","meta","facebook","threads","whatsapp","telegram","hsbc","hangseng","bochk","alipay","payme","taobao","pinduoduo","hktvmall","sfexpress","apple","google","microsoft","amazon","netflix","binance","okx","bybit"]
 RISKY_TLD = {"top","xyz","vip","cc","click","online","site","shop","store","live","fun","icu","buzz","work","support","help","secure","verify","login"}
 SHORTENERS = {"bit.ly","tinyurl.com","t.co","rebrand.ly","cutt.ly","shorturl.at","rb.gy","is.gd","s.id","qrco.de"}
@@ -43,6 +52,9 @@ RULES = [
     (14, "中獎／免費送／異常優惠", r"中獎|抽中|免費送|免費領|giveaway winner|半價門票|清倉價"),
     (12, "拒絕面交／視像／回撥", r"唔面交|不面交|唔方便視像|不方便視像|唔好打電話|no video call"),
     (12, "投資招徠／帶單／內幕", r"投資群|帶單|內幕消息|老師帶|跟單|ai交易|量化交易"),
+    (35, "遺產／慈善巨款轉移", r"inherited funds|inheritance|charitable project|final wishes|遺產|慈善項目.{0,20}(款|資金)|\$\s?[0-9]{1,3}(,[0-9]{3}){2,}"),
+    (28, "保證中獎／現金獎賞", r"100%\s*(guaranteed|win)|guaranteed to win|保證中獎|必定中獎|cash rewards?"),
+    (12, "陌生人緊急求助", r"very urgent|dear friend|my dear friend|緊急求助|陌生人求助"),
     (10, "親友急借錢", r"急用錢|借住.{0,6}萬|換咗電話|唔方便講電話|urgent.*transfer"),
 ]
 
@@ -161,6 +173,11 @@ def main():
         m=re.search(pattern,text,flags=re.I)
         if m:
             score+=points; hits.append({"points":points,"finding":label,"evidence":m.group(0)})
+    for email in entities['emails']:
+        domain=email.split('@')[-1].lower(); reg=registrable(domain)
+        for brand,officials in OFFICIAL.items():
+            if brand in domain and reg not in officials:
+                score+=25; hits.append({"points":25,"finding":f"寄件域名含品牌字 {brand}，但不是官方域名","evidence":email})
     url_reports=[analyse_url(u) for u in entities['urls']]
     for r in url_reports: score+=r['score']
     a_score,a_hits=account_flags(args); score+=a_score; hits.extend(a_hits)
