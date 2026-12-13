@@ -4,7 +4,7 @@
 
 - 查核可疑訊息、帳戶、連結、電話及收款資料，列出分數、證據、欠缺資料及下一步。
 
-- 經用戶授權後，掃描 Muse 已連接渠道的新訊息，達到風險門檻才通知。
+- 經用戶授權後，掃描 Muse 已連接渠道的新訊息。只有中風險以上才主動通知，低風險保持安靜，避免過多警報影響使用體驗。
 
 ## 首次安裝
 
@@ -30,7 +30,7 @@
 
 - 沒有連接或沒有權限的渠道無法掃描。不得假設 Muse 能夠查看用戶與其他人的 WhatsApp 對話。
 
-- 低分訊息保持安靜。達到門檻才通知渠道、寄件人、分數、證據及不得進行的下一步。
+- 35 分以下不主動通知。35 至 59 分才通知渠道、寄件人、分數、證據及不得進行的下一步；60 分或以上即時提醒。用戶仍可手動查看低風險結果。
 
 - 系統只能在訊息到達後提醒，不保證在用戶點擊之前攔截。
 
@@ -79,6 +79,7 @@
 - [Threads Messages](/opt/hatch/connectors/threads_messages/CONNECTOR.md) for reading Threads direct messages when connected and authorised.
 
 - [Messenger](/opt/hatch/connectors/messenger_read/CONNECTOR.md) for reading Messenger messages when connected and authorised.
+
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
 
